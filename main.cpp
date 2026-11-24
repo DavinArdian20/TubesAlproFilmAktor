@@ -26,9 +26,9 @@ void tambahRelasiDummy(ListFilm &LF, ListAktor &LA, string kodeFilm, string idAk
 }
 
 void isiDataDummy(ListFilm &LF, ListAktor &LA, BSTFilm &root) {
-    tambahFilmDummy(LF, root, "F001", "Inception",       2010, "Sci-Fi", 88.5);
-    tambahFilmDummy(LF, root, "F002", "Interstellar",    2014, "Sci-Fi", 91.0);
-    tambahFilmDummy(LF, root, "F003", "The Dark Knight", 2008, "Action", 94.0);
+    tambahFilmDummy(LF, root, "F001", "Inception",       2010, "Sci-Fi", 88);
+    tambahFilmDummy(LF, root, "F002", "Interstellar",    2014, "Sci-Fi", 91);
+    tambahFilmDummy(LF, root, "F003", "The Dark Knight", 2008, "Action", 94);
 
     tambahAktorDummy(LA, "A001", "Leonardo DiCaprio",   "Amerika Serikat");
     tambahAktorDummy(LA, "A002", "Matthew McConaughey", "Amerika Serikat");

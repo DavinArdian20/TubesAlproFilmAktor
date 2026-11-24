@@ -16,7 +16,7 @@ struct Film {
     string judul;
     int tahunRilis;
     string genre;
-    double rating;
+    int rating;
 };
 
 struct Aktor {
