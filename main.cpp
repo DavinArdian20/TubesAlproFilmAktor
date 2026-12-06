@@ -112,6 +112,7 @@ void tampilMenu() {
     cout << "  7. Rata-rata rating per genre per tahun" << endl;
     cout << "  8. Cari film berdasarkan kata pada judul" << endl;
     cout << "  9. Rekomendasi film favorit" << endl;
+    cout << "  10. Cari film berdasarkan gendre " << endl;
     cout << "  0. Keluar" << endl;
     cout << "====================================================" << endl;
 }
@@ -162,6 +163,11 @@ int main() {
             cout << "Masukkan Kode atau Judul Film favorit: ";
             getline(cin >> ws, KodeAtauJudul);
             rekomendasiFilmFavorit(LFilm, KodeAtauJudul);
+        } else if (pilih == 10) {
+            string Kunci;
+            cout << "Masukkan kata kunci gendre film: ";
+            getline(cin >> ws, Kunci);
+            cariFilmBerdasarkanGendre(LFilm, Kunci);
         } else if (pilih == 0) {
             cout << "Program selesai." << endl;
         } else {

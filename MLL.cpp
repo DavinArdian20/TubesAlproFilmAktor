@@ -892,7 +892,6 @@ void rekomendasiFilmFavorit(ListFilm LF, string KodeAtauJudul) {
     if (FilmTarget == nullptr) {
         FilmTarget = findFilmByJudul(LF, KodeAtauJudul);
     }
-
     if (FilmTarget == nullptr) {
         cout << "Film dengan Kode/Judul '" << KodeAtauJudul << "' tidak ditemukan." << endl;
         return;
@@ -935,8 +934,6 @@ void rekomendasiFilmFavorit(ListFilm LF, string KodeAtauJudul) {
         }
         f = f->next;
     }
-
-
     if (no == 1) {
         cout << "(Belum ada film yang dibintangi aktor ini)" << endl;
     }
@@ -1025,5 +1022,34 @@ void cariFilmBerdasarkanKataJudul(ListFilm LF, string kataKunci) {
 
     if (no == 1) {
         cout << "(Tidak ada film yang cocok dengan kata kunci tersebut)" << endl;
+    }
+}
+
+// Mencari dan menampilkan film yang judulnya mengandung kata kunci tertentu
+void cariFilmBerdasarkanGendre(ListFilm LF, string Kunci) {
+    if (isEmptyFilm(LF)) {
+        cout << "(Belum ada data film)" << endl;
+        return;
+    }
+
+    string keyUpper = toUpperCase(Kunci);
+    cout << "=== HASIL PENCARIAN GENRE MENGANDUNG: \"" << Kunci << "\" ===" << endl;
+
+    int no = 1;
+    adrFilm f = LF.first;
+    while (f != nullptr) {
+        string genreUpper = toUpperCase(f->info.genre);
+        if (genreUpper.find(keyUpper) != string::npos) {
+            cout << no << ". " << f->info.judul << " (" << f->info.kode << ")"
+                 << " | Genre: " << f->info.genre
+                 << " | Tahun: " << f->info.tahunRilis
+                 << " | Rating: " << f->info.rating << endl;
+            no++;
+        }
+        f = f->next;
+    }
+
+    if (no == 1) {
+        cout << "(Tidak ada film dengan genre tersebut)" << endl;
     }
 }
