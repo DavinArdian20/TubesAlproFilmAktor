@@ -9,20 +9,25 @@ using namespace std;
 // ============================================================
 //                   INISIALISASI & ALOKASI
 // ============================================================
+
+// Menginisialisasi list film menjadi kosong
 void createListFilm(ListFilm &LF) {
     LF.first = nullptr;
     LF.last = nullptr;
 }
 
+// Menginisialisasi list aktor menjadi kosong
 void createListAktor(ListAktor &LA) {
     LA.first = nullptr;
     LA.last = nullptr;
 }
 
+// Menginisialisasi root binary search tree film menjadi kosong
 void createBST(BSTFilm &root) {
     root = nullptr;
 }
 
+// Mengalokasikan node elemenFilm baru dari data Film
 adrFilm alokasiFilm(Film data) {
     adrFilm p = new elemenFilm;
     p->info = data;
@@ -32,6 +37,7 @@ adrFilm alokasiFilm(Film data) {
     return p;
 }
 
+// Mengalokasikan node elemenAktor baru dari data Aktor
 adrAktor alokasiAktor(Aktor data) {
     adrAktor p = new elemenAktor;
     p->info = data;
@@ -40,6 +46,7 @@ adrAktor alokasiAktor(Aktor data) {
     return p;
 }
 
+// Mengalokasikan node elemenRelasi baru yang menunjuk ke aktor terkait
 adrRelasi alokasiRelasi(Relasi data, adrAktor aktorPtr) {
     adrRelasi p = new elemenRelasi;
     p->info = data;
@@ -49,6 +56,7 @@ adrRelasi alokasiRelasi(Relasi data, adrAktor aktorPtr) {
     return p;
 }
 
+// Mengalokasikan node BST baru yang menunjuk ke node film
 adrBST alokasiBST(adrFilm filmPtr) {
     adrBST node = new nodeBST;
     node->film = filmPtr;
@@ -60,6 +68,8 @@ adrBST alokasiBST(adrFilm filmPtr) {
 // ============================================================
 //                PEMBUATAN ELEMEN
 // ============================================================
+
+// Membuat dan mengalokasikan elemenFilm langsung dari atributnya
 adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, double rating) {
     Film data;
     data.kode = toUpperCase(kode);
@@ -70,6 +80,7 @@ adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, dou
     return alokasiFilm(data);
 }
 
+// Membuat dan mengalokasikan elemenAktor langsung dari atributnya
 adrAktor createElemenAktor(string id, string nama, string negara) {
     Aktor data;
     data.id = toUpperCase(id);
@@ -78,6 +89,7 @@ adrAktor createElemenAktor(string id, string nama, string negara) {
     return alokasiAktor(data);
 }
 
+// Membuat dan mengalokasikan elemenRelasi untuk menghubungkan aktor dan peran
 adrRelasi createElemenRelasi(adrAktor a, string peran, bool utama) {
     Relasi data;
     data.namaPeran = peran;
@@ -88,14 +100,18 @@ adrRelasi createElemenRelasi(adrAktor a, string peran, bool utama) {
 // ============================================================
 //                 CEK KONDISI LIST
 // ============================================================
+
+// Mengecek apakah list film kosong
 bool isEmptyFilm(ListFilm LF) {
     return LF.first == nullptr;
 }
 
+// Mengecek apakah list aktor kosong
 bool isEmptyAktor(ListAktor LA) {
     return LA.first == nullptr;
 }
 
+// Mengecek apakah film belum memiliki relasi pemeran
 bool isEmptyRelasi(adrFilm f) {
     return f == nullptr || f->firstRelasi == nullptr;
 }
@@ -103,6 +119,8 @@ bool isEmptyRelasi(adrFilm f) {
 // ============================================================
 //                  HELPER & AUTO-CAPSLOCK
 // ============================================================
+
+// Mengubah seluruh karakter huruf pada string menjadi huruf kapital
 string toUpperCase(string teks) {
     for (size_t i = 0; i < teks.length(); i++) {
         teks[i] = static_cast<char>(toupper(static_cast<unsigned char>(teks[i])));
@@ -110,6 +128,7 @@ string toUpperCase(string teks) {
     return teks;
 }
 
+// Membaca input string dari pengguna dan mengonversinya ke huruf kapital
 string inputStringCaps(string prompt) {
     string hasil;
     cout << prompt;
@@ -117,6 +136,7 @@ string inputStringCaps(string prompt) {
     return toUpperCase(hasil);
 }
 
+// Membaca input bilangan bulat dengan validasi agar tidak gagal saat salah ketik
 int inputInt(string prompt) {
     int nilai;
     while (true) {
@@ -131,6 +151,7 @@ int inputInt(string prompt) {
     }
 }
 
+// Membaca input bilangan desimal/pecahan dengan validasi input
 float inputFloat(string prompt) {
     float nilai;
     while (true) {
@@ -148,6 +169,8 @@ float inputFloat(string prompt) {
 // ============================================================
 //                 PENCARIAN (SEARCH)
 // ============================================================
+
+// Mencari node film berdasarkan kode film (case-insensitive)
 adrFilm searchFilm(ListFilm LF, string kode) {
     string target = toUpperCase(kode);
     adrFilm p = LF.first;
@@ -160,6 +183,7 @@ adrFilm searchFilm(ListFilm LF, string kode) {
     return nullptr;
 }
 
+// Mencari node aktor berdasarkan ID aktor (case-insensitive)
 adrAktor searchAktor(ListAktor LA, string id) {
     string target = toUpperCase(id);
     adrAktor q = LA.first;
@@ -172,10 +196,12 @@ adrAktor searchAktor(ListAktor LA, string id) {
     return nullptr;
 }
 
+// Alias pencarian film berdasarkan kode film
 adrFilm findFilmByKode(ListFilm LF, string kodeFilm) {
     return searchFilm(LF, kodeFilm);
 }
 
+// Mencari node film berdasarkan judul film (case-insensitive)
 adrFilm findFilmByJudul(ListFilm LF, string judul) {
     string target = toUpperCase(judul);
     adrFilm p = LF.first;
@@ -188,10 +214,12 @@ adrFilm findFilmByJudul(ListFilm LF, string judul) {
     return nullptr;
 }
 
+// Alias pencarian aktor berdasarkan ID aktor
 adrAktor findAktorByID(ListAktor LA, string idAktor) {
     return searchAktor(LA, idAktor);
 }
 
+// Mencari node aktor berdasarkan nama aktor (case-insensitive)
 adrAktor findAktorByNama(ListAktor LA, string namaAktor) {
     string target = toUpperCase(namaAktor);
     adrAktor q = LA.first;
@@ -204,6 +232,7 @@ adrAktor findAktorByNama(ListAktor LA, string namaAktor) {
     return nullptr;
 }
 
+// Mencari node relasi pada sebuah film berdasarkan ID aktor
 adrRelasi findRelasi(adrFilm P, string idAktor) {
     if (P == nullptr) {
         return nullptr;
@@ -222,6 +251,8 @@ adrRelasi findRelasi(adrFilm P, string idAktor) {
 // ============================================================
 //                 OPERASI CRUD MLL
 // ============================================================
+
+// Menambahkan data film baru di akhir list jika kodenya belum terdaftar
 bool insertLastFilm(ListFilm &LF, Film data) {
     data.kode = toUpperCase(data.kode);
     if (searchFilm(LF, data.kode) != nullptr) {
@@ -239,6 +270,7 @@ bool insertLastFilm(ListFilm &LF, Film data) {
     return true;
 }
 
+// Menambahkan data aktor baru di akhir list jika ID-nya belum terdaftar
 bool insertLastAktor(ListAktor &LA, Aktor data) {
     data.id = toUpperCase(data.id);
     if (searchAktor(LA, data.id) != nullptr) {
@@ -256,6 +288,7 @@ bool insertLastAktor(ListAktor &LA, Aktor data) {
     return true;
 }
 
+// Menghubungkan film dan aktor yang sudah ada menjadi sebuah relasi peran
 bool insertRelasi(ListFilm &LF, ListAktor LA, string kodeFilm, string idAktor, Relasi dataRelasi) {
     adrFilm f = searchFilm(LF, kodeFilm);
     adrAktor a = searchAktor(LA, idAktor);
@@ -267,6 +300,7 @@ bool insertRelasi(ListFilm &LF, ListAktor LA, string kodeFilm, string idAktor, R
     return true;
 }
 
+// Menambahkan node film ke list film sekaligus memasukkannya ke BST rating
 void addFilm(ListFilm &LF, BSTFilm &root, adrFilm f) {
     if (f == nullptr) {
         return;
@@ -283,6 +317,7 @@ void addFilm(ListFilm &LF, BSTFilm &root, adrFilm f) {
     insertBST(root, f);
 }
 
+// Menambahkan node aktor yang sudah dialokasikan ke akhir list aktor
 void addAktor(ListAktor &LA, adrAktor a) {
     if (a == nullptr) {
         return;
@@ -298,6 +333,7 @@ void addAktor(ListAktor &LA, adrAktor a) {
     }
 }
 
+// Menambahkan node relasi ke akhir list relasi milik sebuah film
 void addRelasi(adrFilm f, adrRelasi r) {
     if (f == nullptr || r == nullptr) {
         return;
@@ -314,6 +350,7 @@ void addRelasi(adrFilm f, adrRelasi r) {
     }
 }
 
+// Memperbarui nilai rating film lalu menyusun ulang struktur BST
 bool updateRatingFilm(ListFilm &LF, adrBST &rootBST, string kodeFilm, float ratingBaru) {
     adrFilm f = searchFilm(LF, kodeFilm);
     if (f == nullptr) {
@@ -324,6 +361,7 @@ bool updateRatingFilm(ListFilm &LF, adrBST &rootBST, string kodeFilm, float rati
     return true;
 }
 
+// Menghapus satu relasi aktor tertentu dari sebuah film
 bool deleteRelasi(adrFilm P, string idAktor) {
     if (P == nullptr || P->firstRelasi == nullptr) {
         return false;
@@ -344,6 +382,7 @@ bool deleteRelasi(adrFilm P, string idAktor) {
     return true;
 }
 
+// Menghapus node film beserta seluruh relasinya dan membangun ulang BST
 bool deleteFilm(ListFilm &LF, adrBST &rootBST, string kodeFilm) {
     adrFilm target = searchFilm(LF, kodeFilm);
     if (target == nullptr) {
@@ -375,6 +414,7 @@ bool deleteFilm(ListFilm &LF, adrBST &rootBST, string kodeFilm) {
     return true;
 }
 
+// Menghapus node aktor dari list aktor serta melepas relasinya di semua film
 bool deleteAktor(ListFilm &LF, ListAktor &LA, string idAktor) {
     adrAktor target = searchAktor(LA, idAktor);
     if (target == nullptr) {
@@ -421,6 +461,8 @@ bool deleteAktor(ListFilm &LF, ListAktor &LA, string idAktor) {
 // ============================================================
 //                 OPERASI BST (RATING)
 // ============================================================
+
+// Menyisipkan referensi film ke BST berdasarkan nilai rating
 void insertBST(BSTFilm &root, adrFilm f) {
     if (f == nullptr) {
         return;
@@ -434,6 +476,7 @@ void insertBST(BSTFilm &root, adrFilm f) {
     }
 }
 
+// Menghapus seluruh node pada BST dan mengosongkan root
 void deleteBST(adrBST &root) {
     if (root == nullptr) {
         return;
@@ -444,6 +487,7 @@ void deleteBST(adrBST &root) {
     root = nullptr;
 }
 
+// Membangun ulang BST dari awal berdasarkan data yang ada di list film
 void rebuildBST(adrBST &root, ListFilm LF) {
     deleteBST(root);
     adrFilm f = LF.first;
@@ -453,6 +497,7 @@ void rebuildBST(adrBST &root, ListFilm LF) {
     }
 }
 
+// Menampilkan daftar film secara ascending (rating terendah ke tertinggi)
 void printBSTAscending(adrBST root, int &nomor) {
     if (root == nullptr) {
         return;
@@ -467,6 +512,7 @@ void printBSTAscending(adrBST root, int &nomor) {
     printBSTAscending(root->right, nomor);
 }
 
+// Menampilkan daftar film secara descending (rating tertinggi ke terendah)
 void printBSTDescending(adrBST root, int &nomor) {
     if (root == nullptr) {
         return;
@@ -481,6 +527,7 @@ void printBSTDescending(adrBST root, int &nomor) {
     printBSTDescending(root->left, nomor);
 }
 
+// Menyaring dan menampilkan film dengan rating >= batas minimum
 void filterFilmMinRating(adrBST root, float minRating, int &jumlahKetemu) {
     if (root == nullptr) {
         return;
@@ -495,6 +542,7 @@ void filterFilmMinRating(adrBST root, float minRating, int &jumlahKetemu) {
     filterFilmMinRating(root->right, minRating, jumlahKetemu);
 }
 
+// Mengambil pointer film dengan rating terendah pada BST
 adrFilm getFilmRatingTerendah(adrBST root) {
     if (root == nullptr) {
         return nullptr;
@@ -506,6 +554,7 @@ adrFilm getFilmRatingTerendah(adrBST root) {
     return curr->film;
 }
 
+// Mengambil pointer film dengan rating tertinggi pada BST
 adrFilm getFilmRatingTertinggi(adrBST root) {
     if (root == nullptr) {
         return nullptr;
@@ -520,6 +569,8 @@ adrFilm getFilmRatingTertinggi(adrBST root) {
 // ============================================================
 //                TAMPILAN & STATISTIK
 // ============================================================
+
+// Menampilkan seluruh data film beserta daftar aktor yang berperan di dalamnya
 void displayListFilm(ListFilm LF) {
     if (isEmptyFilm(LF)) {
         cout << "(Belum ada data film)" << endl;
@@ -552,10 +603,12 @@ void displayListFilm(ListFilm LF) {
     }
 }
 
+// Menampilkan seluruh film beserta aktornya (pembungkus displayListFilm)
 void showAllFilmWithAktor(ListFilm LF) {
     displayListFilm(LF);
 }
 
+// Menampilkan seluruh aktor beserta daftar film dan peran yang dimainkan
 void showAllAktorWithFilm(ListFilm LF, ListAktor LA) {
     if (isEmptyAktor(LA)) {
         cout << "(Belum ada data aktor)" << endl;
@@ -591,6 +644,7 @@ void showAllAktorWithFilm(ListFilm LF, ListAktor LA) {
     }
 }
 
+// Menampilkan detail lengkap satu film beserta daftar pemerannya
 void showDetailFilm(adrFilm P) {
     if (P == nullptr) {
         cout << "Data film tidak ditemukan." << endl;
@@ -614,6 +668,7 @@ void showDetailFilm(adrFilm P) {
     }
 }
 
+// Menampilkan detail lengkap satu aktor beserta film yang dibintanginya
 void showDetailAktor(ListFilm LF, adrAktor A) {
     if (A == nullptr) {
         cout << "Data aktor tidak ditemukan." << endl;
@@ -639,6 +694,7 @@ void showDetailAktor(ListFilm LF, adrAktor A) {
     }
 }
 
+// Menampilkan ringkasan statistik jumlah film, aktor, relasi, dan rating ekstrem
 void showStatistik(ListFilm LF, ListAktor LA, adrBST rootBST) {
     int jumlahFilm = 0;
     int jumlahRelasi = 0;
@@ -676,6 +732,8 @@ void showStatistik(ListFilm LF, ListAktor LA, adrBST rootBST) {
 // ============================================================
 //               DUMMY, DEMO & CLEANUP
 // ============================================================
+
+// Memuat data contoh awal untuk film, aktor, dan relasinya
 void loadDummyData(ListFilm &LF, ListAktor &LA, adrBST &rootBST) {
     clearAllData(LF, LA, rootBST);
 
@@ -698,6 +756,7 @@ void loadDummyData(ListFilm &LF, ListAktor &LA, adrBST &rootBST) {
     insertRelasi(LF, LA, "FLM03", "AKT03", r4);
 }
 
+// Menjalankan demonstrasi otomatis pemuatan data, tampilan daftar, dan statistik
 void runAutoDemo(ListFilm &LF, ListAktor &LA, adrBST &rootBST) {
     loadDummyData(LF, LA, rootBST);
     cout << "=== AUTO DEMO: DAFTAR FILM & AKTOR ===" << endl;
@@ -706,6 +765,7 @@ void runAutoDemo(ListFilm &LF, ListAktor &LA, adrBST &rootBST) {
     showStatistik(LF, LA, rootBST);
 }
 
+// Membersihkan seluruh memori BST, relasi, list film, dan list aktor
 void clearAllData(ListFilm &LF, ListAktor &LA, adrBST &rootBST) {
     deleteBST(rootBST);
 
