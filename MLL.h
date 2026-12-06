@@ -6,7 +6,6 @@
 
 using namespace std;
 
-typedef struct elemenFilm *adrFilm;
 typedef struct elemenAktor *adrAktor;
 typedef struct elemenRelasi *adrRelasi;
 typedef struct nodeBST *BSTFilm;
@@ -16,7 +15,8 @@ struct Film {
     string judul;
     int tahunRilis;
     string genre;
-    double rating;
+    int rating;
+    struct Relasi;
 };
 
 struct Aktor {
@@ -73,7 +73,7 @@ bool isEmptyFilm(ListFilm LF);
 bool isEmptyAktor(ListAktor LA);
 bool isEmptyRelasi(adrFilm f);
 
-adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, double rating);
+adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, int rating);
 adrAktor createElemenAktor(string id, string nama, string negara);
 adrRelasi createElemenRelasi(adrAktor a, string peran, bool utama);
 

@@ -29,7 +29,7 @@ bool isEmptyRelasi(adrFilm f) {
     return f == nullptr || f->firstRelasi == nullptr;
 }
 
-adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, double rating) {
+adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, int rating) {
     adrFilm p = new elemenFilm;
     p->info.kode = kode;
     p->info.judul = judul;

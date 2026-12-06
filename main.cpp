@@ -5,7 +5,7 @@
 using namespace std;
 
 void tambahFilmDummy(ListFilm &LF, BSTFilm &root, string kode, string judul,
-                     int tahun, string genre, double rating) {
+                     int tahun, string genre, int rating) {
     adrFilm f = createElemenFilm(kode, judul, genre, tahun, rating);
     addFilm(LF, root, f);
 }
