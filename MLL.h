@@ -185,5 +185,6 @@ void clearAllData(ListFilm &LF, ListAktor &LA, adrBST &rootBST);
 void rekomendasiFilmAktorFavorit(ListFilm LF, ListAktor LA, string idAtauNamaAktor);
 void rataRataRatingPerGenreTahun(ListFilm LF);
 void cariFilmBerdasarkanKataJudul(ListFilm LF, string kataKunci);
+void rekomendasiFilmFavorit(ListFilm LF, string KodeAtauJudul);
 
 #endif // MLL_H_INCLUDED
