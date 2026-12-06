@@ -13,7 +13,7 @@ typedef struct elemenFilm *adrFilm;
 typedef struct elemenAktor *adrAktor;
 typedef struct elemenRelasi *adrRelasi;
 typedef struct nodeBST *BSTFilm;
-typedef struct nodeBST *adrBST;  
+typedef struct nodeBST *adrBST;
 
 // ============================================================
 //                     STRUKTUR DATA INFO
@@ -23,8 +23,7 @@ struct Film {
     string judul;
     int tahunRilis;
     string genre;
-    int rating;
-    struct Relasi;
+    double rating;
 };
 
 struct Aktor {
@@ -99,7 +98,6 @@ adrBST alokasiBST(adrFilm filmPtr);
 //                PEMBUATAN ELEMEN
 // ============================================================
 adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, double rating);
-adrFilm createElemenFilm(string kode, string judul, string genre, int tahun, int rating);
 adrAktor createElemenAktor(string id, string nama, string negara);
 adrRelasi createElemenRelasi(adrAktor a, string peran, bool utama);
 
@@ -111,7 +109,7 @@ bool isEmptyAktor(ListAktor LA);
 bool isEmptyRelasi(adrFilm f);
 
 // ============================================================
-//                  HELPER & AUTO-CAPSLOCK 
+//                  HELPER & AUTO-CAPSLOCK
 // ============================================================
 string toUpperCase(string teks);
 string inputStringCaps(string prompt);
@@ -119,7 +117,7 @@ int inputInt(string prompt);
 float inputFloat(string prompt);
 
 // ============================================================
-//                 PENCARIAN (SEARCH) 
+//                 PENCARIAN (SEARCH)
 // ============================================================
 adrFilm searchFilm(ListFilm LF, string kode);
 adrAktor searchAktor(ListAktor LA, string id);
@@ -180,6 +178,5 @@ void showStatistik(ListFilm LF, ListAktor LA, adrBST rootBST);
 void loadDummyData(ListFilm &LF, ListAktor &LA, adrBST &rootBST);
 void runAutoDemo(ListFilm &LF, ListAktor &LA, adrBST &rootBST);
 void clearAllData(ListFilm &LF, ListAktor &LA, adrBST &rootBST);
-
 
 #endif // MLL_H_INCLUDED
