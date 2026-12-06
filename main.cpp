@@ -145,6 +145,9 @@ void tampilMenu() {
     cout << "  3. Tambah relasi peran (film-aktor)" << endl;
     cout << "  4. Tampilkan semua film beserta aktor" << endl;
     cout << "  5. Tampilkan semua aktor" << endl;
+    cout << "  6. Rekomendasi film aktor favorit" << endl;
+    cout << "  7. Rata-rata rating per genre per tahun" << endl;
+    cout << "  8. Cari film berdasarkan kata pada judul" << endl;
     cout << "  0. Keluar" << endl;
     cout << "====================================================" << endl;
 }
@@ -178,6 +181,18 @@ int main() {
             displayListFilm(LFilm);
         } else if (pilih == 5) {
             tampilSemuaAktor(LAktor);
+        } else if (pilih == 6) {
+            string idAtauNama;
+            cout << "Masukkan ID atau nama aktor favorit: ";
+            getline(cin >> ws, idAtauNama);
+            rekomendasiFilmAktorFavorit(LFilm, LAktor, idAtauNama);
+        } else if (pilih == 7) {
+            rataRataRatingPerGenreTahun(LFilm);
+        } else if (pilih == 8) {
+            string kataKunci;
+            cout << "Masukkan kata kunci judul film: ";
+            getline(cin >> ws, kataKunci);
+            cariFilmBerdasarkanKataJudul(LFilm, kataKunci);
         } else if (pilih == 0) {
             cout << "Program selesai." << endl;
         } else {

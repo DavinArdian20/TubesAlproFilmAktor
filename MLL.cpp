@@ -793,3 +793,129 @@ void clearAllData(ListFilm &LF, ListAktor &LA, adrBST &rootBST) {
     LA.first = nullptr;
     LA.last = nullptr;
 }
+
+// ============================================================
+//               FUNGSIONALITAS SARAN (OPSIONAL)
+// ============================================================
+
+// Menampilkan rekomendasi film yang dibintangi aktor favorit (cari via ID atau nama)
+void rekomendasiFilmAktorFavorit(ListFilm LF, ListAktor LA, string idAtauNamaAktor) {
+    adrAktor aktorTarget = findAktorByID(LA, idAtauNamaAktor);
+    if (aktorTarget == nullptr) {
+        aktorTarget = findAktorByNama(LA, idAtauNamaAktor);
+    }
+
+    if (aktorTarget == nullptr) {
+        cout << "Aktor dengan ID/Nama '" << idAtauNamaAktor << "' tidak ditemukan." << endl;
+        return;
+    }
+
+    cout << "=== REKOMENDASI FILM UNTUK AKTOR: " << aktorTarget->info.nama
+         << " (" << aktorTarget->info.id << ") ===" << endl;
+
+    int no = 1;
+    adrFilm f = LF.first;
+    while (f != nullptr) {
+        adrRelasi r = findRelasi(f, aktorTarget->info.id);
+        if (r != nullptr) {
+            cout << no << ". " << f->info.judul << " (" << f->info.kode << ")"
+                 << " | Tahun: " << f->info.tahunRilis
+                 << " | Genre: " << f->info.genre
+                 << " | Rating: " << f->info.rating
+                 << " | Peran: " << r->info.namaPeran
+                 << (r->info.isPemeranUtama ? " [Utama]" : " [Pendukung]") << endl;
+            no++;
+        }
+        f = f->next;
+    }
+
+    if (no == 1) {
+        cout << "(Belum ada film yang dibintangi aktor ini)" << endl;
+    }
+}
+
+// Menghitung dan menampilkan rata-rata rating untuk setiap kombinasi genre dan tahun rilis
+void rataRataRatingPerGenreTahun(ListFilm LF) {
+    if (isEmptyFilm(LF)) {
+        cout << "(Belum ada data film)" << endl;
+        return;
+    }
+
+    cout << "=== RATA-RATA RATING PER GENRE PER TAHUN ===" << endl;
+
+    // Kumpulkan pasangan unik (genreUpper, tahunRilis) dari ListFilm
+    const int MAX_ITEM = 200;
+    string listGenre[MAX_ITEM];
+    int listTahun[MAX_ITEM];
+    int jumlahGrup = 0;
+
+    adrFilm f = LF.first;
+    while (f != nullptr) {
+        string gUpper = toUpperCase(f->info.genre);
+        int thn = f->info.tahunRilis;
+
+        bool sudahAda = false;
+        for (int i = 0; i < jumlahGrup; i++) {
+            if (listGenre[i] == gUpper && listTahun[i] == thn) {
+                sudahAda = true;
+                break;
+            }
+        }
+
+        if (!sudahAda && jumlahGrup < MAX_ITEM) {
+            listGenre[jumlahGrup] = gUpper;
+            listTahun[jumlahGrup] = thn;
+            jumlahGrup++;
+        }
+        f = f->next;
+    }
+
+    for (int i = 0; i < jumlahGrup; i++) {
+        double totalRating = 0.0;
+        int jumlahFilm = 0;
+
+        adrFilm curr = LF.first;
+        while (curr != nullptr) {
+            if (toUpperCase(curr->info.genre) == listGenre[i] && curr->info.tahunRilis == listTahun[i]) {
+                totalRating += curr->info.rating;
+                jumlahFilm++;
+            }
+            curr = curr->next;
+        }
+
+        double rataRata = (jumlahFilm > 0) ? (totalRating / jumlahFilm) : 0.0;
+        cout << (i + 1) << ". Genre: " << listGenre[i]
+             << " | Tahun: " << listTahun[i]
+             << " | Jumlah Film: " << jumlahFilm
+             << " | Rata-rata Rating: " << rataRata << endl;
+    }
+}
+
+// Mencari dan menampilkan film yang judulnya mengandung kata kunci tertentu
+void cariFilmBerdasarkanKataJudul(ListFilm LF, string kataKunci) {
+    if (isEmptyFilm(LF)) {
+        cout << "(Belum ada data film)" << endl;
+        return;
+    }
+
+    string keyUpper = toUpperCase(kataKunci);
+    cout << "=== HASIL PENCARIAN JUDUL MENGANDUNG: \"" << kataKunci << "\" ===" << endl;
+
+    int no = 1;
+    adrFilm f = LF.first;
+    while (f != nullptr) {
+        string judulUpper = toUpperCase(f->info.judul);
+        if (judulUpper.find(keyUpper) != string::npos) {
+            cout << no << ". " << f->info.judul << " (" << f->info.kode << ")"
+                 << " | Tahun: " << f->info.tahunRilis
+                 << " | Genre: " << f->info.genre
+                 << " | Rating: " << f->info.rating << endl;
+            no++;
+        }
+        f = f->next;
+    }
+
+    if (no == 1) {
+        cout << "(Tidak ada film yang cocok dengan kata kunci tersebut)" << endl;
+    }
+}

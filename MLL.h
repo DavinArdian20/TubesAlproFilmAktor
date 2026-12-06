@@ -179,4 +179,11 @@ void loadDummyData(ListFilm &LF, ListAktor &LA, adrBST &rootBST);
 void runAutoDemo(ListFilm &LF, ListAktor &LA, adrBST &rootBST);
 void clearAllData(ListFilm &LF, ListAktor &LA, adrBST &rootBST);
 
+// ============================================================
+//               FUNGSIONALITAS SARAN (OPSIONAL)
+// ============================================================
+void rekomendasiFilmAktorFavorit(ListFilm LF, ListAktor LA, string idAtauNamaAktor);
+void rataRataRatingPerGenreTahun(ListFilm LF);
+void cariFilmBerdasarkanKataJudul(ListFilm LF, string kataKunci);
+
 #endif // MLL_H_INCLUDED
