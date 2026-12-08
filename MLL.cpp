@@ -737,23 +737,75 @@ void showStatistik(ListFilm LF, ListAktor LA, adrBST rootBST) {
 void loadDummyData(ListFilm &LF, ListAktor &LA, adrBST &rootBST) {
     clearAllData(LF, LA, rootBST);
 
+    // ======================= FILM =======================
     addFilm(LF, rootBST, createElemenFilm("FLM01", "Laskar Pelangi", "Drama", 2008, 8.9));
     addFilm(LF, rootBST, createElemenFilm("FLM02", "Pengabdi Setan", "Horor", 2017, 7.8));
     addFilm(LF, rootBST, createElemenFilm("FLM03", "Dilan 1990", "Romansa", 2018, 7.4));
+    addFilm(LF, rootBST, createElemenFilm("FLM04", "Gundala", "Aksi", 2019, 7.2));
+    addFilm(LF, rootBST, createElemenFilm("FLM05", "Ada Apa dengan Cinta", "Romansa", 2002, 8.1));
+    addFilm(LF, rootBST, createElemenFilm("FLM06", "The Raid", "Aksi", 2011, 8.6));
+    addFilm(LF, rootBST, createElemenFilm("FLM07", "Habibie dan Ainun", "Drama", 2012, 8.3));
+    addFilm(LF, rootBST, createElemenFilm("FLM08", "Milea Suara dari Dilan", "Romansa", 2020, 6.5));
+    addFilm(LF, rootBST, createElemenFilm("FLM09", "Pengabdi Setan 2 Communion", "Horor", 2022, 7.1));
+    addFilm(LF, rootBST, createElemenFilm("FLM10", "KKN di Desa Penari", "Horor", 2022, 6.3));
+    addFilm(LF, rootBST, createElemenFilm("FLM11", "Imperfect", "Komedi", 2019, 7.9));
+    addFilm(LF, rootBST, createElemenFilm("FLM12", "Dua Garis Biru", "Drama", 2019, 8.0));
 
+    // ======================= AKTOR =======================
     addAktor(LA, createElemenAktor("AKT01", "Iqbaal Ramadhan", "Indonesia"));
     addAktor(LA, createElemenAktor("AKT02", "Tara Basro", "Indonesia"));
     addAktor(LA, createElemenAktor("AKT03", "Vanesha Prescilla", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT04", "Abimana Aryasatya", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT05", "Dian Sastrowardoyo", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT06", "Nicholas Saputra", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT07", "Iko Uwais", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT08", "Reza Rahadian", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT09", "Bunga Citra Lestari", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT10", "Tissa Biani", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT11", "Jessica Mila", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT12", "Angga Yunanda", "Indonesia"));
+    addAktor(LA, createElemenAktor("AKT13", "Zara Adhisty", "Indonesia"));
 
-    Relasi r1 = {"Ikal", true};
-    Relasi r2 = {"Rini", true};
-    Relasi r3 = {"Dilan", true};
-    Relasi r4 = {"Milea", true};
+    // ======================= RELASI (PERAN) =======================
+    Relasi r1  = {"Ikal", true};
+    Relasi r2  = {"Rini", true};
+    Relasi r3  = {"Dilan", true};
+    Relasi r4  = {"Milea", true};
+    Relasi r5  = {"Sancaka", true};
+    Relasi r6  = {"Wulan", false};
+    Relasi r7  = {"Cinta", true};
+    Relasi r8  = {"Rangga", true};
+    Relasi r9  = {"Rama", true};
+    Relasi r10 = {"Habibie", true};
+    Relasi r11 = {"Ainun", true};
+    Relasi r12 = {"Dilan", true};
+    Relasi r13 = {"Milea", false};
+    Relasi r14 = {"Rini", true};
+    Relasi r15 = {"Nur", true};
+    Relasi r16 = {"Rara", true};
+    Relasi r17 = {"Dika", true};
+    Relasi r18 = {"Bima", true};
+    Relasi r19 = {"Dara", true};
 
     insertRelasi(LF, LA, "FLM01", "AKT01", r1);
     insertRelasi(LF, LA, "FLM02", "AKT02", r2);
     insertRelasi(LF, LA, "FLM03", "AKT01", r3);
     insertRelasi(LF, LA, "FLM03", "AKT03", r4);
+    insertRelasi(LF, LA, "FLM04", "AKT04", r5);
+    insertRelasi(LF, LA, "FLM04", "AKT02", r6);
+    insertRelasi(LF, LA, "FLM05", "AKT05", r7);
+    insertRelasi(LF, LA, "FLM05", "AKT06", r8);
+    insertRelasi(LF, LA, "FLM06", "AKT07", r9);
+    insertRelasi(LF, LA, "FLM07", "AKT08", r10);
+    insertRelasi(LF, LA, "FLM07", "AKT09", r11);
+    insertRelasi(LF, LA, "FLM08", "AKT01", r12);
+    insertRelasi(LF, LA, "FLM08", "AKT03", r13);
+    insertRelasi(LF, LA, "FLM09", "AKT02", r14);
+    insertRelasi(LF, LA, "FLM10", "AKT10", r15);
+    insertRelasi(LF, LA, "FLM11", "AKT11", r16);
+    insertRelasi(LF, LA, "FLM11", "AKT08", r17);
+    insertRelasi(LF, LA, "FLM12", "AKT12", r18);
+    insertRelasi(LF, LA, "FLM12", "AKT13", r19);
 }
 
 // Menjalankan demonstrasi otomatis pemuatan data, tampilan daftar, dan statistik
@@ -829,6 +881,59 @@ void rekomendasiFilmAktorFavorit(ListFilm LF, ListAktor LA, string idAtauNamaAkt
         f = f->next;
     }
 
+    if (no == 1) {
+        cout << "(Belum ada film yang dibintangi aktor ini)" << endl;
+    }
+}
+
+// Function Rekomendasi film favorit 
+void rekomendasiFilmFavorit(ListFilm LF, string KodeAtauJudul) {
+    adrFilm FilmTarget = findFilmByKode(LF, KodeAtauJudul);
+    if (FilmTarget == nullptr) {
+        FilmTarget = findFilmByJudul(LF, KodeAtauJudul);
+    }
+    if (FilmTarget == nullptr) {
+        cout << "Film dengan Kode/Judul '" << KodeAtauJudul << "' tidak ditemukan." << endl;
+        return;
+    }
+
+    cout << "=== REKOMENDASI FILM TERVAFORIT: " << FilmTarget->info.judul
+         << " (" << FilmTarget->info.kode << ") ===" << endl;
+
+    int no = 1;
+    adrFilm f = LF.first;
+    while (f != nullptr) {
+        if (f != FilmTarget) {
+            // Cek apakah ada aktor film target yang juga main di film f
+            adrRelasi aktorSama = nullptr;
+            adrRelasi r = FilmTarget->firstRelasi;
+            while (r != nullptr && aktorSama == nullptr) {
+                aktorSama = findRelasi(f, r->aktor->info.id);
+                r = r->next;
+            }
+            // Cek apakah genre-nya sama
+            bool genreSama = (toUpperCase(f->info.genre) == toUpperCase(FilmTarget->info.genre));
+
+            if (aktorSama != nullptr || genreSama) {
+                cout << no << ". " << f->info.judul << " (" << f->info.kode << ")"
+                     << " | Tahun: " << f->info.tahunRilis
+                     << " | Genre: " << f->info.genre
+                     << " | Rating: " << f->info.rating << endl;
+
+                cout << "   Alasan: ";
+                if (aktorSama != nullptr) {
+                    cout << "dibintangi " << aktorSama->aktor->info.nama;
+                    if (genreSama) cout << ", ";
+                }
+                if (genreSama) {
+                    cout << "genre sama (" << f->info.genre << ")";
+                }
+                cout << endl;
+                no++;
+            }
+        }
+        f = f->next;
+    }
     if (no == 1) {
         cout << "(Belum ada film yang dibintangi aktor ini)" << endl;
     }
@@ -917,5 +1022,34 @@ void cariFilmBerdasarkanKataJudul(ListFilm LF, string kataKunci) {
 
     if (no == 1) {
         cout << "(Tidak ada film yang cocok dengan kata kunci tersebut)" << endl;
+    }
+}
+
+// Mencari dan menampilkan film yang judulnya mengandung kata kunci tertentu
+void cariFilmBerdasarkanGendre(ListFilm LF, string Kunci) {
+    if (isEmptyFilm(LF)) {
+        cout << "(Belum ada data film)" << endl;
+        return;
+    }
+
+    string keyUpper = toUpperCase(Kunci);
+    cout << "=== HASIL PENCARIAN GENRE MENGANDUNG: \"" << Kunci << "\" ===" << endl;
+
+    int no = 1;
+    adrFilm f = LF.first;
+    while (f != nullptr) {
+        string genreUpper = toUpperCase(f->info.genre);
+        if (genreUpper.find(keyUpper) != string::npos) {
+            cout << no << ". " << f->info.judul << " (" << f->info.kode << ")"
+                 << " | Genre: " << f->info.genre
+                 << " | Tahun: " << f->info.tahunRilis
+                 << " | Rating: " << f->info.rating << endl;
+            no++;
+        }
+        f = f->next;
+    }
+
+    if (no == 1) {
+        cout << "(Tidak ada film dengan genre tersebut)" << endl;
     }
 }
