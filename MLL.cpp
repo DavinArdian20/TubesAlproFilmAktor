@@ -337,7 +337,7 @@ void addAktor(ListAktor &LA, adrAktor a) {
 void addRelasi(adrFilm f, adrRelasi r) {
     if (f == nullptr || r == nullptr) {
         return;
-    }
+    }  
     if (isEmptyRelasi(f)) {
         f->firstRelasi = r;
     } else {
