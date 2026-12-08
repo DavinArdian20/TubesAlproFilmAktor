@@ -7,7 +7,7 @@ using namespace std;
 void menuTambahFilm(ListFilm &LF, BSTFilm &root) {
     string kode, judul, genre;
     int tahun;
-    double rating;
+    int rating;
 
     cout << "[INPUT DATA FILM]" << endl;
     cout << "Masukkan kode film: ";
