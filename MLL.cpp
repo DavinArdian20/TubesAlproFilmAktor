@@ -252,10 +252,10 @@ adrRelasi findRelasi(adrFilm P, string idAktor) {
 //                 OPERASI CRUD MLL
 // ============================================================
 
-// Menambahkan data film baru di akhir list jika kodenya belum terdaftar
+// Menambahkan data film baru di akhir list jika kode dan judulnya belum terdaftar
 bool insertLastFilm(ListFilm &LF, Film data) {
     data.kode = toUpperCase(data.kode);
-    if (searchFilm(LF, data.kode) != nullptr) {
+    if (searchFilm(LF, data.kode) != nullptr || findFilmByJudul(LF, data.judul) != nullptr) {
         return false;
     }
     adrFilm p = alokasiFilm(data);
@@ -270,10 +270,10 @@ bool insertLastFilm(ListFilm &LF, Film data) {
     return true;
 }
 
-// Menambahkan data aktor baru di akhir list jika ID-nya belum terdaftar
+// Menambahkan data aktor baru di akhir list jika ID dan namanya belum terdaftar
 bool insertLastAktor(ListAktor &LA, Aktor data) {
     data.id = toUpperCase(data.id);
-    if (searchAktor(LA, data.id) != nullptr) {
+    if (searchAktor(LA, data.id) != nullptr || findAktorByNama(LA, data.nama) != nullptr) {
         return false;
     }
     adrAktor a = alokasiAktor(data);
@@ -288,11 +288,14 @@ bool insertLastAktor(ListAktor &LA, Aktor data) {
     return true;
 }
 
-// Menghubungkan film dan aktor yang sudah ada menjadi sebuah relasi peran
+// Menghubungkan film dan aktor yang sudah ada menjadi sebuah relasi peran (anti-duplikat)
 bool insertRelasi(ListFilm &LF, ListAktor LA, string kodeFilm, string idAktor, Relasi dataRelasi) {
     adrFilm f = searchFilm(LF, kodeFilm);
     adrAktor a = searchAktor(LA, idAktor);
     if (f == nullptr || a == nullptr) {
+        return false;
+    }
+    if (findRelasi(f, idAktor) != nullptr) {
         return false;
     }
     adrRelasi r = alokasiRelasi(dataRelasi, a);
@@ -300,12 +303,16 @@ bool insertRelasi(ListFilm &LF, ListAktor LA, string kodeFilm, string idAktor, R
     return true;
 }
 
-// Menambahkan node film ke list film sekaligus memasukkannya ke BST rating
+// Menambahkan node film ke list film sekaligus memasukkannya ke BST rating (anti-duplikat)
 void addFilm(ListFilm &LF, BSTFilm &root, adrFilm f) {
     if (f == nullptr) {
         return;
     }
     f->info.kode = toUpperCase(f->info.kode);
+    if (searchFilm(LF, f->info.kode) != nullptr || findFilmByJudul(LF, f->info.judul) != nullptr) {
+        delete f;
+        return;
+    }
     if (isEmptyFilm(LF)) {
         LF.first = f;
         LF.last = f;
@@ -317,12 +324,16 @@ void addFilm(ListFilm &LF, BSTFilm &root, adrFilm f) {
     insertBST(root, f);
 }
 
-// Menambahkan node aktor yang sudah dialokasikan ke akhir list aktor
+// Menambahkan node aktor yang sudah dialokasikan ke akhir list aktor (anti-duplikat)
 void addAktor(ListAktor &LA, adrAktor a) {
     if (a == nullptr) {
         return;
     }
     a->info.id = toUpperCase(a->info.id);
+    if (searchAktor(LA, a->info.id) != nullptr || findAktorByNama(LA, a->info.nama) != nullptr) {
+        delete a;
+        return;
+    }
     if (isEmptyAktor(LA)) {
         LA.first = a;
         LA.last = a;
@@ -333,11 +344,15 @@ void addAktor(ListAktor &LA, adrAktor a) {
     }
 }
 
-// Menambahkan node relasi ke akhir list relasi milik sebuah film
+// Menambahkan node relasi ke akhir list relasi milik sebuah film (anti-duplikat)
 void addRelasi(adrFilm f, adrRelasi r) {
     if (f == nullptr || r == nullptr) {
         return;
-    }  
+    }
+    if (r->aktor != nullptr && findRelasi(f, r->aktor->info.id) != nullptr) {
+        delete r;
+        return;
+    }
     if (isEmptyRelasi(f)) {
         f->firstRelasi = r;
     } else {
@@ -886,7 +901,7 @@ void rekomendasiFilmAktorFavorit(ListFilm LF, ListAktor LA, string idAtauNamaAkt
     }
 }
 
-// Function Rekomendasi film favorit 
+// Function Rekomendasi film favorit
 void rekomendasiFilmFavorit(ListFilm LF, string KodeAtauJudul) {
     adrFilm FilmTarget = findFilmByKode(LF, KodeAtauJudul);
     if (FilmTarget == nullptr) {
@@ -897,7 +912,7 @@ void rekomendasiFilmFavorit(ListFilm LF, string KodeAtauJudul) {
         return;
     }
 
-    cout << "=== REKOMENDASI FILM TERVAFORIT: " << FilmTarget->info.judul
+    cout << "=== REKOMENDASI FILM TERFAVORIT: " << FilmTarget->info.judul
          << " (" << FilmTarget->info.kode << ") ===" << endl;
 
     int no = 1;
@@ -935,7 +950,7 @@ void rekomendasiFilmFavorit(ListFilm LF, string KodeAtauJudul) {
         f = f->next;
     }
     if (no == 1) {
-        cout << "(Belum ada film yang dibintangi aktor ini)" << endl;
+        cout << "(Belum ada rekomendasi film yang cocok)" << endl;
     }
 }
 
@@ -948,7 +963,6 @@ void rataRataRatingPerGenreTahun(ListFilm LF) {
 
     cout << "=== RATA-RATA RATING PER GENRE PER TAHUN ===" << endl;
 
-    // Kumpulkan pasangan unik (genreUpper, tahunRilis) dari ListFilm
     const int MAX_ITEM = 200;
     string listGenre[MAX_ITEM];
     int listTahun[MAX_ITEM];
@@ -1025,7 +1039,7 @@ void cariFilmBerdasarkanKataJudul(ListFilm LF, string kataKunci) {
     }
 }
 
-// Mencari dan menampilkan film yang judulnya mengandung kata kunci tertentu
+// Mencari dan menampilkan film yang genrenya mengandung kata kunci tertentu
 void cariFilmBerdasarkanGendre(ListFilm LF, string Kunci) {
     if (isEmptyFilm(LF)) {
         cout << "(Belum ada data film)" << endl;
